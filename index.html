@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قلعة الملكة سهام 2026</title>
+    <style>
+        :root {
+            --primary: #ff007f; /* نيون وردي */
+            --secondary: #00fbff; /* نيون أزرق */
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* إطار نيون متحرك للموقع كله */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 5px solid;
+            border-image: linear-gradient(45deg, var(--primary), var(--secondary), #8a2be2, var(--primary)) 1;
+            z-index: 9999;
+            pointer-events: none;
+            animation: glow-border 3s linear infinite;
+        }
+
+        @keyframes glow-border {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* شاشة الدخول */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .login-card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px var(--primary);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            width: 80%; max-width: 400px;
+        }
+
+        .neon-input {
+            background: #111;
+            border: 2px solid var(--secondary);
+            padding: 12px;
+            color: white;
+            border-radius: 50px;
+            width: 90%;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 0 10px var(--secondary);
+        }
+
+        /* العداد المربعات */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 90%;
+            max-width: 450px;
+            margin: 30px 0;
+        }
+
+        .timer-item {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 15px 5px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .timer-item span {
+            display: block;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary);
+            text-shadow: 0 0 8px var(--secondary);
+        }
+
+        /* معرض الصور */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 90%;
+            margin: 20px 0 50px;
+        }
+
+        .photo-frame {
+            aspect-ratio: 1/1;
+            background: #1a1a1a;
+            border: 1px solid var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* منطقة القصيدة */
+        #poem-area {
+            font-size: 20px;
+            color: #ffd700;
+            padding: 25px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 20px;
+            border: 1px dashed var(--secondary);
+            margin: 20px 10%;
+            min-height: 100px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .main-btn {
+            background: linear-gradient(45deg, var(--primary), #8a2be2);
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--primary);
+            margin-bottom: 50px;
+            transition: 0.3s;
+        }
+
+        #main-content { display: none; width: 100%; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2 style="color: var(--secondary)">قلعة الملكة سهام 👑</h2>
+            <p>كلمة السر: أغلى ولادك؟</p>
+            <input type="text" id="pass" class="neon-input" placeholder="كامل وشيرين">
+            <br>
+            <button class="main-btn" onclick="start()">دخول للمفاجأة</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <h1 style="margin-top: 60px; text-shadow: 0 0 10px var(--primary);">ماما سهام ❤️</h1>
+        <p>بداية حكايتنا في نوفمبر 2011</p>
+
+        <div class="timer-grid">
+            <div class="timer-item"><span id="y">0</span>سنين</div>
+            <div class="timer-item"><span id="mo">0</span>شهور</div>
+            <div class="timer-item"><span id="d">0</span>أيام</div>
+            <div class="timer-item"><span id="h">0</span>ساعات</div>
+            <div class="timer-item"><span id="m">0</span>دقائق</div>
+            <div class="timer-item"><span id="s">0</span>ثواني</div>
+        </div>
+
+        <h3 style="color: var(--primary);">📸 هدايا وكلمات من القلب</h3>
+        <div class="gallery" id="gallery-container"></div>
+
+        <button class="main-btn" onclick="showPoem()">📜 اضغطي لرسالتنا</button>
+        <div id="poem-area"></div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="kemokk.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function start() {
+            const val = document.getElementById('pass').value;
+            // التحقق من كلمة السر
+            if(val.includes("كامل") || val.includes("شيرين")) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                
+                // تشغيل ملف kemokk.mp3
+                const audio = document.getElementById('music');
+                audio.play().catch(e => {
+                    console.log("الموسيقى تحتاج تفاعل إضافي من المستخدم في بعض المتصفحات");
+                });
+
+                initGallery();
+                setInterval(calcTime, 1000);
+                calcTime();
+            } else { 
+                alert("جربي تاني يا ست الكل!"); 
+            }
+        }
+
+        function initGallery() {
+            const container = document.getElementById('gallery-container');
+            const images = ["k1.jpg", "k2.jpg", "k3.jpg", "k4.jpg", "k5.jpg", "k6.jpg", "k7.jpg", "k8.jpg"];
+
+            container.innerHTML = ""; 
+            images.forEach(imgName => {
+                container.innerHTML += `
+                    <div class="photo-frame">
+                        <img src="${imgName}" alt="صورة ${imgName}" onerror="this.parentElement.innerHTML='صورة مفقودة: ${imgName}'">
+                    </div>`;
+            });
+        }
+
+        function calcTime() {
+            const start = new Date('2011-11-01T00:00:00');
+            const now = new Date();
+            let diff = now - start;
+
+            const y = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+            const mo = Math.floor((diff / (1000 * 60 * 60 * 24 * 30.44)) % 12);
+            const d = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30.44);
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('y').innerText = y;
+            document.getElementById('mo').innerText = mo;
+            document.getElementById('d').innerText = d;
+            document.getElementById('h').innerText = h;
+            document.getElementById('m').innerText = m;
+            document.getElementById('s').innerText = s;
+        }
+
+        const msg = "يا ماما سهام.. إنتِ أغلى سهم في حياتنا.. من 2011 وإحنا عايشين في خيرك.. كامل وشيرين بيحبوا قلبك الصافي.. كل سنة وإنتِ طيبة وبخير دايماً يا ست الكل. يارب يخليكي لينا ولا يحرمنا من دعواتك.";
+        let i = 0;
+        let typing = false;
+        
+        function showPoem() {
+            if(typing) return;
+            const area = document.getElementById('poem-area');
+            area.style.display = 'block';
+            area.innerHTML = "";
+            i = 0;
+            typing = true;
+            typeWriter();
+        }
+
+        function typeWriter() {
+            if(i < msg.length) {
+                document.getElementById('poem-area').innerHTML += msg.charAt(i);
+                i++;
+                setTimeout(typeWriter, 70);
+            } else {
+                typing = false;
+            }
+        }
+    </script>
+</body>
+</html>
